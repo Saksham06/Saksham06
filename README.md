@@ -1,8 +1,12 @@
-# Saksham Singhal
+# Hi, I’m Saksham Singhal
 
-**Data Scientist II · Affle** &nbsp; / &nbsp; Delhi, India
+**Data Scientist II at Affle** · Delhi, India
 
-I work on mobile advertising, where a click is only part of the story. One question I work on is whether someone who clicks an ad will reopen the app. That distinction shapes how I choose labels, evaluate predictions and design experiments.
+A mobile ad gets a click. **Does the user reopen the app?** That’s one of the questions I model at Affle. I use behavioral data and experiments to understand which interactions lead to meaningful engagement.
+
+Here I explore how to make ML and generative AI systems reliable. I compare models with simple baselines, test what happens when inputs fail, and publish the results so you can check the trade-offs yourself.
+
+**Start here** &nbsp; [App-open prediction](https://github.com/Saksham06/adtech-open-propensity) · [RAG and agent evaluation](https://github.com/Saksham06/applied-ai-lab) · [Serving a local LLM](https://github.com/Saksham06/llm-gateway)
 
 ## AI engineering and experiments
 
