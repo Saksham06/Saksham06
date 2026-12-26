@@ -1,27 +1,47 @@
-# Hi, I’m Saksham Singhal
+# Saksham Singhal
 
-**Data Scientist II at Affle** · Delhi, India
+**Data Scientist II at Affle** &nbsp; · &nbsp; Delhi, India
 
-A mobile ad gets a click. **Does the user reopen the app?** That’s one of the questions I model at Affle. I use behavioral data and experiments to understand which interactions lead to meaningful engagement.
+I develop predictive models and design experiments for mobile advertising. At Affle, I use behavioral data to estimate the likelihood that a user will reopen an app after clicking an ad. This helps distinguish clicks from subsequent engagement.
 
-Here I explore how to make ML and generative AI systems reliable. I compare models with simple baselines, test what happens when inputs fail, and publish the results so you can check the trade-offs yourself.
+My independent projects cover **applied machine learning and AI engineering**, with a focus on retrieval, recommendation systems and model deployment. I publish baseline comparisons, test results and limitations alongside the code.
 
-**Start here** &nbsp; [App-open prediction](https://github.com/Saksham06/adtech-open-propensity) · [RAG and agent evaluation](https://github.com/Saksham06/applied-ai-lab) · [Serving a local LLM](https://github.com/Saksham06/llm-gateway)
+## Selected case studies
 
-## AI engineering and experiments
+### [Advertising data quality](https://github.com/Saksham06/adtech-stream-monitor)
 
-These independent projects use public data, local models and simulated failures. Each run links to the tests and measured output.
+I replayed a public advertising dataset through Kafka to test whether duplicate records explained a reporting discrepancy. Spark removed all 25 duplicates I introduced. **71 of 1,143 ads** still showed approvals without recorded clicks, warranting a separate review of attribution. [Replay results](https://github.com/Saksham06/adtech-stream-monitor/actions/runs/51940085787)
 
-| Project | What I learned or checked | Evidence |
+### [Financial document retrieval and agent evaluation](https://github.com/Saksham06/applied-ai-lab#financial-filings--which-evidence-can-an-analyst-trust)
+
+On 100 FinQA questions, hybrid search with BM25 and Qdrant achieved **80.92% recall@5**. Neural reranking reduced recall to 78.08%. In a separate 12-question evaluation, Qwen accepted seven citations, six of which were correct. I retained the original search results for analyst review. [Benchmark results](https://github.com/Saksham06/applied-ai-lab/actions/runs/51906655740)
+
+### [Retail recommendations](https://github.com/Saksham06/applied-ai-lab#retail--recommendations-and-replenishment)
+
+I evaluated product recommendations on 3,926 held-out shopping baskets. Ranking products by how frequently customers bought them together increased **hit@10 from 36.68% to 57.79%**. [Reproduce the comparison](https://github.com/Saksham06/applied-ai-lab#reproduction)
+
+## AI systems and deployment
+
+| Project | Engineering focus | Verification |
 | --- | --- | --- |
-| [Ad reporting](https://github.com/Saksham06/adtech-stream-monitor) | Kafka delivered 1,168 messages. Spark removed 25 injected duplicates and Redis returned the expected snapshot. 71 ads still had approvals without clicks. | [Run](https://github.com/Saksham06/adtech-stream-monitor/actions/runs/51940085787) |
-| [Campaign SQL agent](https://github.com/Saksham06/analytics-approval-agent) | A LangGraph workflow pauses for review. Denial returned no rows. Approval ran a read-only PostgreSQL query across three campaigns. | [Run](https://github.com/Saksham06/analytics-approval-agent/actions/runs/51940464215) |
-| [LLM gateway](https://github.com/Saksham06/llm-gateway) | FastAPI streamed a live Qwen response through Ollama. The integration run also checked a cache hit and fallback behavior. | [Run](https://github.com/Saksham06/llm-gateway/actions/runs/51940280256) |
+| [Campaign analytics agent](https://github.com/Saksham06/analytics-approval-agent) | Human approval in LangGraph before a read-only PostgreSQL query | [Approval tests](https://github.com/Saksham06/analytics-approval-agent/actions/runs/51940464215) |
+| [LLM gateway](https://github.com/Saksham06/llm-gateway) | Response streaming, caching and fallback with FastAPI and Ollama | [Integration tests](https://github.com/Saksham06/llm-gateway/actions/runs/51940280256) |
+| [Model release](https://github.com/Saksham06/model-release-lab) | MLflow model registration, shadow evaluation and rollout checks under simulated data drift | [Release tests](https://github.com/Saksham06/model-release-lab/actions/runs/51940774555) |
+
+<details>
+<summary><strong>Additional experiments</strong> · Fine-tuning, document search, causal inference and ranking</summary>
+
+| Project | Finding | Evidence |
+| --- | --- | --- |
 | [Financial sentiment](https://github.com/Saksham06/finance-lora) | On 565 held-out examples, TF-IDF led with 0.8483 F1. BERT with LoRA scored 0.7785 and its INT8 version scored 0.7836. | [Run](https://github.com/Saksham06/finance-lora/actions/runs/51940193751) |
 | [Annual report search](https://github.com/Saksham06/filing-evidence) | On a 152-page report, BM25 rank fusion found the expected term in the top three pages for 3 of 4 queries. Tesseract recovered 98.8–100% of native tokens, but figures still need review. | [Run](https://github.com/Saksham06/filing-evidence/actions/runs/51940909124) |
 | [Retail email targeting](https://github.com/Saksham06/retention-uplift) | On 12,784 held-out customers, estimated visit lift was 8.74 percentage points for response targeting versus 7.49 for uplift targeting at the same 25% budget. The comparison is inconclusive. | [Run](https://github.com/Saksham06/retention-uplift/actions/runs/51940734547) |
 | [Movie recommendations](https://github.com/Saksham06/two-tower-recommendations) | Only 24 users qualified for the MovieLens time split. Recall@20 was 8.37% for collaborative filtering, 7.63% for popularity and 1.54% for the two-tower model. | [Run](https://github.com/Saksham06/two-tower-recommendations/actions/runs/51940375102) |
-| [Model release](https://github.com/Saksham06/model-release-lab) | MLflow registered the challenger for shadow evaluation. A simulated scanner failure blocked rollout. Terraform validation runs without deploying infrastructure. | [Run](https://github.com/Saksham06/model-release-lab/actions/runs/51940774555) |
+
+</details>
+
+<details>
+<summary><strong>Applied AI Lab</strong> · Retrieval, forecasting, advertising and credit data</summary>
 
 ## [Applied AI Lab](https://github.com/Saksham06/applied-ai-lab)
 
@@ -37,7 +57,10 @@ I test whether a more complex approach improves a business decision. [Reproduce 
 
 [Six interactive simulations](https://github.com/Saksham06/applied-ai-lab#offline-simulations) use fictional inputs to explore the same domains. The dashboard, MCP tools and report API run locally.
 
-## Modeling and serving demos
+</details>
+
+<details>
+<summary><strong>Modeling and inference</strong> · App-open prediction, RAG and real-time serving</summary>
 
 These independent demos use synthetic data and fictional policies. Each project includes tests and a reproducible GitHub Actions workflow.
 
@@ -46,6 +69,8 @@ These independent demos use synthetic data and fictional policies. Each project 
 | [**App-open propensity**](https://github.com/Saksham06/adtech-open-propensity) | LightGBM found **341 vs. 329 opens** in the top 630 clicks on a time-based holdout. The model improved ranking but overestimated total opens after a simulated shift. [Training run](https://github.com/Saksham06/adtech-open-propensity/actions/runs/51902421869) |
 | [**Evidence RAG**](https://github.com/Saksham06/evidence-rag) | BM25 with domain aliases retrieved the right policy in the top three for **12/12** development questions. The first result was correct for **11/12**. [Evaluation](https://github.com/Saksham06/evidence-rag/actions) |
 | [**Real-time ML serving**](https://github.com/Saksham06/realtime-ml-serving) | A FastAPI service scores synthetic histories. Docker integration tests exercise Redis caching, invalid inputs and fallback during cache failure. [Tests](https://github.com/Saksham06/realtime-ml-serving/actions) |
+
+</details>
 
 <details>
 <summary>More projects and statistical work</summary>
@@ -66,4 +91,6 @@ These independent demos use synthetic data and fictional policies. Each project 
 
 </details>
 
-**Tools I use** &nbsp; Python · SQL · pandas · scikit-learn · LightGBM · PySpark · AWS
+---
+
+**Core tools** &nbsp; Python · SQL · PySpark · LightGBM · PyTorch · FastAPI · Docker · AWS
