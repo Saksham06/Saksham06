@@ -6,16 +6,17 @@ I work on mobile advertising, where a click is only part of the story. One quest
 
 ## [Applied AI Lab](https://github.com/Saksham06/applied-ai-lab)
 
-Six investigations with synthetic data, a local Streamlit dashboard, LangGraph workflows and read-only MCP tools. [Run the examples](https://github.com/Saksham06/applied-ai-lab#run-the-cases) · [View tests](https://github.com/Saksham06/applied-ai-lab/actions)
+I test whether a more complex approach improves a business decision. [Reproduce the benchmarks](https://github.com/Saksham06/applied-ai-lab#reproduction) · [View the public run](https://github.com/Saksham06/applied-ai-lab/actions/runs/51906655740)
 
-| Business question | Approach |
+| Investigation | What I found |
 | :--- | :--- |
-| [Why did cost per app open jump as CTR rose?](https://github.com/Saksham06/applied-ai-lab#campaign-investigation) | Segment-level conversion checks and estimated lost opens |
-| [Why did cash flow drop while revenue grew?](https://github.com/Saksham06/applied-ai-lab#financial-research) | Cash flow reconciliation and multi-hop retrieval of filing notes |
-| [What drove a simulated credit score?](https://github.com/Saksham06/applied-ai-lab#credit-investigation) | Feature contributions, missing-data checks and policy retrieval |
-| [How does a new requirement change a shopping shortlist?](https://github.com/Saksham06/applied-ai-lab#conversational-recommendations) | Conversational state, vector ranking and budget constraints |
-| [Which network costs the most per open?](https://github.com/Saksham06/applied-ai-lab#enterprise-analytics) | Constrained English-to-SQL queries with weighted metrics |
-| [How much should a store order tomorrow?](https://github.com/Saksham06/applied-ai-lab#demand-planning) | Rolling backtests, promotion adjustments and an inventory buffer |
+| [Financial evidence retrieval](https://github.com/Saksham06/applied-ai-lab#financial-filings--which-evidence-can-an-analyst-trust) | On 100 FinQA questions, hybrid search with BM25 and Qdrant reached **80.92% recall@5**. Neural reranking reduced it to 78.08%. |
+| [LangGraph and live Qwen](https://github.com/Saksham06/applied-ai-lab#does-an-agent-improve-the-shortlist) | On a 12-question check, the first hybrid result matched a labeled source in all 12. Model review accepted seven citations, six correct. I kept the original shortlist visible. |
+| [Retail recommendations and forecasts](https://github.com/Saksham06/applied-ai-lab#retail--recommendations-and-replenishment) | Co-purchases improved hit@10 from **36.68% to 57.79%** on 3,926 held-out baskets. A weekday average reduced forecast error over 56 days. |
+| [Ad attribution](https://github.com/Saksham06/applied-ai-lab#advertising--check-attribution-before-spending) | SQL and pandas agreed on campaign totals, but 71 of 1,143 rows showed approvals without clicks. That changes how I interpret the conversion ratio. |
+| [Credit data quality](https://github.com/Saksham06/applied-ai-lab#credit--aggregate-audit) | Compared historical outcomes across repayment codes in 30,000 records, with confidence intervals for each group. |
+
+[Six interactive simulations](https://github.com/Saksham06/applied-ai-lab#offline-simulations) use fictional inputs to explore the same domains. The dashboard, MCP tools and report API run locally.
 
 ## Featured work
 
