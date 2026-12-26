@@ -4,6 +4,21 @@
 
 I work on mobile advertising, where a click is only part of the story. One question I work on is whether someone who clicks an ad will reopen the app. That distinction shapes how I choose labels, evaluate predictions and design experiments.
 
+## AI engineering and experiments
+
+These independent projects use public data, local models and simulated failures. Each run links to the tests and measured output.
+
+| Project | What I learned or checked | Evidence |
+| --- | --- | --- |
+| [Ad reporting](https://github.com/Saksham06/adtech-stream-monitor) | Kafka delivered 1,168 messages. Spark removed 25 injected duplicates and Redis returned the expected snapshot. 71 ads still had approvals without clicks. | [Run](https://github.com/Saksham06/adtech-stream-monitor/actions/runs/51940085787) |
+| [Campaign SQL agent](https://github.com/Saksham06/analytics-approval-agent) | A LangGraph workflow pauses for review. Denial returned no rows. Approval ran a read-only PostgreSQL query across three campaigns. | [Run](https://github.com/Saksham06/analytics-approval-agent/actions/runs/51940464215) |
+| [LLM gateway](https://github.com/Saksham06/llm-gateway) | FastAPI streamed a live Qwen response through Ollama. The integration run also checked a cache hit and fallback behavior. | [Run](https://github.com/Saksham06/llm-gateway/actions/runs/51940280256) |
+| [Financial sentiment](https://github.com/Saksham06/finance-lora) | On 565 held-out examples, TF-IDF led with 0.8483 F1. BERT with LoRA scored 0.7785 and its INT8 version scored 0.7836. | [Run](https://github.com/Saksham06/finance-lora/actions/runs/51940193751) |
+| [Annual report search](https://github.com/Saksham06/filing-evidence) | On a 152-page report, BM25 rank fusion found the expected term in the top three pages for 3 of 4 queries. Tesseract recovered 98.8–100% of native tokens, but figures still need review. | [Run](https://github.com/Saksham06/filing-evidence/actions/runs/51940909124) |
+| [Retail email targeting](https://github.com/Saksham06/retention-uplift) | On 12,784 held-out customers, estimated visit lift was 8.74 percentage points for response targeting versus 7.49 for uplift targeting at the same 25% budget. The comparison is inconclusive. | [Run](https://github.com/Saksham06/retention-uplift/actions/runs/51940734547) |
+| [Movie recommendations](https://github.com/Saksham06/two-tower-recommendations) | Only 24 users qualified for the MovieLens time split. Recall@20 was 8.37% for collaborative filtering, 7.63% for popularity and 1.54% for the two-tower model. | [Run](https://github.com/Saksham06/two-tower-recommendations/actions/runs/51940375102) |
+| [Model release](https://github.com/Saksham06/model-release-lab) | MLflow registered the challenger for shadow evaluation. A simulated scanner failure blocked rollout. Terraform validation runs without deploying infrastructure. | [Run](https://github.com/Saksham06/model-release-lab/actions/runs/51940774555) |
+
 ## [Applied AI Lab](https://github.com/Saksham06/applied-ai-lab)
 
 I test whether a more complex approach improves a business decision. [Reproduce the benchmarks](https://github.com/Saksham06/applied-ai-lab#reproduction) · [View the public run](https://github.com/Saksham06/applied-ai-lab/actions/runs/51906655740)
@@ -18,7 +33,7 @@ I test whether a more complex approach improves a business decision. [Reproduce 
 
 [Six interactive simulations](https://github.com/Saksham06/applied-ai-lab#offline-simulations) use fictional inputs to explore the same domains. The dashboard, MCP tools and report API run locally.
 
-## Featured work
+## Modeling and serving demos
 
 These independent demos use synthetic data and fictional policies. Each project includes tests and a reproducible GitHub Actions workflow.
 
@@ -27,6 +42,9 @@ These independent demos use synthetic data and fictional policies. Each project 
 | [**App-open propensity**](https://github.com/Saksham06/adtech-open-propensity) | LightGBM found **341 vs. 329 opens** in the top 630 clicks on a time-based holdout. The model improved ranking but overestimated total opens after a simulated shift. [Training run](https://github.com/Saksham06/adtech-open-propensity/actions/runs/51902421869) |
 | [**Evidence RAG**](https://github.com/Saksham06/evidence-rag) | BM25 with domain aliases retrieved the right policy in the top three for **12/12** development questions. The first result was correct for **11/12**. [Evaluation](https://github.com/Saksham06/evidence-rag/actions) |
 | [**Real-time ML serving**](https://github.com/Saksham06/realtime-ml-serving) | A FastAPI service scores synthetic histories. Docker integration tests exercise Redis caching, invalid inputs and fallback during cache failure. [Tests](https://github.com/Saksham06/realtime-ml-serving/actions) |
+
+<details>
+<summary>More projects and statistical work</summary>
 
 ## More projects
 
@@ -41,5 +59,7 @@ These independent demos use synthetic data and fictional policies. Each project 
 
 [Walmart · Confidence intervals and the central limit theorem](https://github.com/Saksham06/Supermarket-Chain-Analysis)  
 [Aerofit · Customer profiles and conditional probability](https://github.com/Saksham06/Fitness-Equipment-Brand-Analysis)
+
+</details>
 
 **Tools I use** &nbsp; Python · SQL · pandas · scikit-learn · LightGBM · PySpark · AWS
