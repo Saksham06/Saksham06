@@ -4,6 +4,19 @@
 
 I work on mobile advertising, where a click is only part of the story. One question I work on is whether someone who clicks an ad will reopen the app. That distinction shapes how I choose labels, evaluate predictions and design experiments.
 
+## [Applied AI Lab](https://github.com/Saksham06/applied-ai-lab)
+
+Six investigations with synthetic data, a local Streamlit dashboard, LangGraph workflows and read-only MCP tools. [Run the examples](https://github.com/Saksham06/applied-ai-lab#run-the-cases) · [View tests](https://github.com/Saksham06/applied-ai-lab/actions)
+
+| Business question | Approach |
+| :--- | :--- |
+| [Why did cost per app open jump as CTR rose?](https://github.com/Saksham06/applied-ai-lab#campaign-investigation) | Segment-level conversion checks and estimated lost opens |
+| [Why did cash flow drop while revenue grew?](https://github.com/Saksham06/applied-ai-lab#financial-research) | Cash flow reconciliation and multi-hop retrieval of filing notes |
+| [What drove a simulated credit score?](https://github.com/Saksham06/applied-ai-lab#credit-investigation) | Feature contributions, missing-data checks and policy retrieval |
+| [How does a new requirement change a shopping shortlist?](https://github.com/Saksham06/applied-ai-lab#conversational-recommendations) | Conversational state, vector ranking and budget constraints |
+| [Which network costs the most per open?](https://github.com/Saksham06/applied-ai-lab#enterprise-analytics) | Constrained English-to-SQL queries with weighted metrics |
+| [How much should a store order tomorrow?](https://github.com/Saksham06/applied-ai-lab#demand-planning) | Rolling backtests, promotion adjustments and an inventory buffer |
+
 ## Featured work
 
 These independent demos use synthetic data and fictional policies. Each project includes tests and a reproducible GitHub Actions workflow.
