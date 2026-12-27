@@ -10,7 +10,7 @@ My independent projects cover **applied machine learning and AI engineering**, w
 
 ### [Advertising data quality](https://github.com/Saksham06/adtech-stream-monitor)
 
-I replayed a public advertising dataset through Kafka to test whether duplicate records explained a reporting discrepancy. Spark removed all 25 duplicates I introduced. **71 of 1,143 ads** still showed approvals without recorded clicks, warranting a separate review of attribution. [Replay results](https://github.com/Saksham06/adtech-stream-monitor/actions/runs/51940085787)
+I restarted a Kafka consumer after 571 messages. It resumed from the saved offset and reconciled **1,143 ads from 1,173 messages**, including 25 injected retries and one correction. Spark still flagged 71 ads with approvals but no recorded clicks. The export alone cannot explain those discrepancies. [Replay results](https://github.com/Saksham06/adtech-stream-monitor/actions/runs/52047560927)
 
 ### [Financial document retrieval and agent evaluation](https://github.com/Saksham06/applied-ai-lab#financial-filings--which-evidence-can-an-analyst-trust)
 
@@ -24,7 +24,7 @@ I evaluated product recommendations on 3,926 held-out shopping baskets. Ranking 
 
 | Project | Engineering focus | Verification |
 | --- | --- | --- |
-| [Campaign analytics agent](https://github.com/Saksham06/analytics-approval-agent) | Human approval in LangGraph before a read-only PostgreSQL query | [Approval tests](https://github.com/Saksham06/analytics-approval-agent/actions/runs/51940464215) |
+| [Campaign analytics agent](https://github.com/Saksham06/analytics-approval-agent) | LangGraph review requests expire after 15 minutes. A changed export invalidates approval before the read-only PostgreSQL report runs. | [Approval tests](https://github.com/Saksham06/analytics-approval-agent/actions/runs/52048031149) |
 | [LLM gateway](https://github.com/Saksham06/llm-gateway) | Response streaming, caching and fallback with FastAPI and Ollama | [Integration tests](https://github.com/Saksham06/llm-gateway/actions/runs/51940280256) |
 | [Model release](https://github.com/Saksham06/model-release-lab) | MLflow model registration, shadow evaluation and rollout checks under simulated data drift | [Release tests](https://github.com/Saksham06/model-release-lab/actions/runs/51940774555) |
 
@@ -36,7 +36,7 @@ I evaluated product recommendations on 3,926 held-out shopping baskets. Ranking 
 | [Financial sentiment](https://github.com/Saksham06/finance-lora) | On 565 held-out examples, TF-IDF led with 0.8483 F1. BERT with LoRA scored 0.7785 and its INT8 version scored 0.7836. | [Run](https://github.com/Saksham06/finance-lora/actions/runs/51940193751) |
 | [Annual report search](https://github.com/Saksham06/filing-evidence) | On a 152-page report, BM25 rank fusion found the expected term in the top three pages for 3 of 4 queries. Tesseract recovered 98.8–100% of native tokens, but figures still need review. | [Run](https://github.com/Saksham06/filing-evidence/actions/runs/51940909124) |
 | [Retail email targeting](https://github.com/Saksham06/retention-uplift) | On 12,784 held-out customers, estimated visit lift was 8.74 percentage points for response targeting versus 7.49 for uplift targeting at the same 25% budget. The comparison is inconclusive. | [Run](https://github.com/Saksham06/retention-uplift/actions/runs/51940734547) |
-| [Movie recommendations](https://github.com/Saksham06/two-tower-recommendations) | Only 24 users qualified for the MovieLens time split. Recall@20 was 8.37% for collaborative filtering, 7.63% for popularity and 1.54% for the two-tower model. | [Run](https://github.com/Saksham06/two-tower-recommendations/actions/runs/51940375102) |
+| [Movie recommendations](https://github.com/Saksham06/two-tower-recommendations) | 92 of 118 viewers had no prior likes. With a popularity fallback, recall@20 reached 9.56% for collaborative filtering and 9.06% for two towers. Popularity alone reached 9.46%. | [Run](https://github.com/Saksham06/two-tower-recommendations/actions/runs/52047932758) |
 
 </details>
 
